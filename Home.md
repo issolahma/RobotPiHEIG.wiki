@@ -2,19 +2,31 @@ Welcome to the RobotPiHEIG docs!
 
 La clé privée ne doit pas être protégée par un mdp, car on ne veut pas avoir à l'entrer à chaque fois.
 
-openssl req -x509 -sha384 -nodes -days 3650 -newkey rsa:4096 -keyout private.key -out certificate.crt
-no/des=My public key does not need to be protected with a password
+https://www.scottbrady91.com/OpenSSL/Creating-Elliptical-Curve-Keys-using-OpenSSL
+````
+# find your curve
+openssl ecparam -list_curves
 
-openssl ecparam -list_curves  <br/>
-  secp224r1 : NIST/SECG curve over a 224 bit prime field  <br/>
-  secp256k1 : SECG curve over a 256 bit prime field  <br/>
-  secp384r1 : NIST/SECG curve over a 384 bit prime field  <br/>
-  secp521r1 : NIST/SECG curve over a 521 bit prime field  <br/>
-  prime256v1: X9.62/SECG curve over a 256 bit prime field  <br/>
+# generate a private key for a curve
+openssl ecparam -name prime256v1 -genkey -noout -out private-key.pem
+
+# generate corresponding public key
+openssl ec -in private-key.pem -pubout -out public-key.pem
+
+# optional: create a self-signed certificate
+openssl req -new -x509 -key private-key.pem -out cert.pem -days 360
+````
+````
+openssl ecparam -list_curves  
+  secp224r1 : NIST/SECG curve over a 224 bit prime field 
+  secp256k1 : SECG curve over a 256 bit prime field  
+  secp384r1 : NIST/SECG curve over a 384 bit prime field  
+  secp521r1 : NIST/SECG curve over a 521 bit prime field  
+  prime256v1: X9.62/SECG curve over a 256 bit prime field  
 
 [maude@localhost Server]$ openssl ciphers -v | grep 1.3 <br/>
-TLS_AES_256_GCM_SHA384  TLSv1.3 Kx=any      Au=any  Enc=AESGCM(256) Mac=AEAD<br/>
-TLS_CHACHA20_POLY1305_SHA256 TLSv1.3 Kx=any      Au=any  Enc=CHACHA20/POLY1305(256) Mac=AEAD<br/>
-TLS_AES_128_GCM_SHA256  TLSv1.3 Kx=any      Au=any  Enc=AESGCM(128) Mac=AEAD<br/>
-TLS_AES_128_CCM_SHA256  TLSv1.3 Kx=any      Au=any  Enc=AESCCM(128) Mac=AEAD<br/>
-
+TLS_AES_256_GCM_SHA384  TLSv1.3 Kx=any      Au=any  Enc=AESGCM(256) Mac=AEAD
+TLS_CHACHA20_POLY1305_SHA256 TLSv1.3 Kx=any      Au=any  Enc=CHACHA20/POLY1305(256) Mac=AEAD
+TLS_AES_128_GCM_SHA256  TLSv1.3 Kx=any      Au=any  Enc=AESGCM(128) Mac=AEAD
+TLS_AES_128_CCM_SHA256  TLSv1.3 Kx=any      Au=any  Enc=AESCCM(128) Mac=AEAD
+````
