@@ -1,4 +1,4 @@
-Welcome to the RobotPiHEIG docs!
+# Welcome to the RobotPiHEIG docs!
 
 La clé privée ne doit pas être protégée par un mdp, car on ne veut pas avoir à l'entrer à chaque fois.
 
@@ -31,10 +31,12 @@ TLS_AES_128_GCM_SHA256  TLSv1.3 Kx=any      Au=any  Enc=AESGCM(128) Mac=AEAD
 TLS_AES_128_CCM_SHA256  TLSv1.3 Kx=any      Au=any  Enc=AESCCM(128) Mac=AEAD
 ````
 
-### Serveur
+## Serveur
 The functions SSL_CTX_set_ecdh_auto() and SSL_set_ecdh_auto() can be used to make a server always choose the most appropriate curve for a client.
 
-### Client
+## Client
+Keystores de test
+https://github.com/openjdk/jdk/tree/master/test/jdk/javax/net/ssl/etc
 
-### Tests
+## Tests
 https://github.com/drwetter/testssl.sh
