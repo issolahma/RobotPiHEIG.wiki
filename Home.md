@@ -33,3 +33,8 @@ TLS_AES_128_CCM_SHA256  TLSv1.3 Kx=any      Au=any  Enc=AESCCM(128) Mac=AEAD
 
 ### Serveur
 The functions SSL_CTX_set_ecdh_auto() and SSL_set_ecdh_auto() can be used to make a server always choose the most appropriate curve for a client.
+
+### Client
+
+### Tests
+https://github.com/drwetter/testssl.sh
