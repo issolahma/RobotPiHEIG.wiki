@@ -40,3 +40,12 @@ https://github.com/openjdk/jdk/tree/master/test/jdk/javax/net/ssl/etc
 
 ## Tests
 https://github.com/drwetter/testssl.sh
+
+
+Il est possible de tester uniquement notre serveur avec le client fourni par openSSL:
+openssl s_client -connect ip:port
+
+Ajout du certificat comme certif autorisé (pour le client - java):
+keytool -import -v -trustcacerts -alias robotpi -file <path-to-srv>/Server/src/robotpi.pem -keystore cacerts -keypass changeit -storepass changeit
+
+Tester si la cipher-suite choisie est disponible sur le PI: openssl ciphers -v | grep -i TLS_AES_256_GCM_SHA384
